@@ -50,7 +50,16 @@ winget install 9P7BP5VNWKX5 --source msstore   # reinstall Quick Assist
 
 ## Test status
 
-Syntax/PSScriptAnalyzer clean. Windows VM validation in progress – see commit history.
+Validated 2026-11-28 on Windows 11 Enterprise 25H2 (26200), Quick Assist 2.0.43, run as SYSTEM via guest agent (same context as Intune):
+
+- Detect before: `NonCompliant: installed, provisioned, applocker-rule-missing, hosts-missing` (exit 1)
+- `-WhatIf`: no changes made
+- Disable: app removed for all users and de-provisioned, AppLocker deny rule effective, AppIDSvc running, endpoint resolves to `0.0.0.0` (exit 0)
+- Detect after: `Compliant` (exit 0)
+- Re-run: idempotent (still 2 rules, 1 hosts line, exit 0)
+- Restore: both rules and hosts entry removed
+
+Not yet tested: launching a Store-reinstalled Quick Assist as an interactive user to observe the AppLocker block, and coexistence with an AppLocker CSP policy.
 
 ## License
 
